@@ -18,12 +18,12 @@ namespace PedidoFacil.Infrastructure.Repositories
         }
 
         public async Task<bool> EmailJaExiste(string email) =>
-           await _context.Clientes.AnyAsync(c => c.Email == email);
+           await _context.Usuarios.AnyAsync(c => c.Email == email);
 
         public async Task<Usuario?> EncontrarUsuarioPorEmail(string email) =>
-            await _context.Clientes.FirstOrDefaultAsync(c => c.Email == email);
+            await _context.Usuarios.FirstOrDefaultAsync(c => c.Email == email);
 
         public async Task<Usuario?> EncontrarUsuarioPorId(Guid id) =>
-            await _context.Clientes.FirstOrDefaultAsync(c => c.Id == id);
+            await _context.Usuarios.FirstOrDefaultAsync(c => c.Id == id);
     }
 }

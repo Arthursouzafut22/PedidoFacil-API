@@ -2,7 +2,7 @@
 {
     public record ProdutoRespostaDTO
     (
-        string Nome,
+        string? Nome,
         string Descricao,
         decimal Preco,
         bool Disponivel,

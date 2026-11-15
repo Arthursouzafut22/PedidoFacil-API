@@ -9,7 +9,7 @@ namespace PedidoFacil.Infrastructure.Data
 
         public DbSet<Categoria> Categorias => Set<Categoria>();
         public DbSet<Produto> Produtos => Set<Produto>();
-        public DbSet<Usuario> Clientes => Set<Usuario>();
+        public DbSet<Usuario> Usuarios => Set<Usuario>();
         public DbSet<Pedido> Pedidos => Set<Pedido>();
         public DbSet<ItemPedido> ItensPedido => Set<ItemPedido>();
         public DbSet<WebhookAssinatura> WebhookAssinaturas => Set<WebhookAssinatura>();

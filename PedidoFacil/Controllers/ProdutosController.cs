@@ -17,12 +17,13 @@ namespace PedidoFacil.Controllers
         }
 
         [HttpPost]
+        [Consumes("multipart/form-data")]
         [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> CadastrarProduto(
-            [FromBody] CadastrarProdutoDTO dto, IFormFile imagemProduto)
+            [FromForm] CadastrarProdutoDTO dto, CancellationToken ct)
         {
             var usuarioId = User.FindFirst("id")!.Value;
-            var produto = await _service.CadastrarProduto(dto, imagemProduto, Guid.Parse(usuarioId));
+            var produto = await _service.CadastrarProduto(dto, Guid.Parse(usuarioId), ct);
             return StatusCode(produto.StatusCode, produto);
         }
     }

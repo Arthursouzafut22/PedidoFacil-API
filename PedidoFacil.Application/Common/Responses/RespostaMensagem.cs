@@ -21,5 +21,9 @@
         public static string UsuarioSemPermissaoParaEditar { get; } = "Você não tem permissão para editar este recurso.";
         public static string UsuarioSemPermissaoParaExcluir { get; } = "Você não tem permissão para excluir este recurso.";
         public static string CategoriaExcluidaComSucesso { get; } = "Categoria excluída com sucesso.";
+        public static string FormatoImagemInvalido { get; } = "Formato de imagem não permitido. Use JPEG, PNG ou WebP.";
+        public static string ImagemNaoEnviada { get; } = "A imagem não foi informada. Envie uma imagem no formato JPEG, " +
+            "PNG ou WebP.";
+        public static string ProdutoCadastradoComSucesso { get; } = "Produto cadastrado com sucesso.";
     }
 }

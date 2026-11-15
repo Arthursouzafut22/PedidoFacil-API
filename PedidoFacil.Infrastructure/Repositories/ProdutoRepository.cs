@@ -1,10 +1,13 @@
 ﻿using PedidoFacil.Domain.Interfaces;
 using PedidoFacil.Domain.Models;
+using PedidoFacil.Infrastructure.Data;
 
 namespace PedidoFacil.Infrastructure.Repositories
 {
     public class ProdutoRepository : IProdutoRepository
     {
+        private readonly AppDbContext _context;
+        public ProdutoRepository(AppDbContext context) => _context = context;
         public Task<Produto?> Atualizar(Produto produto)
         {
             throw new NotImplementedException();
@@ -20,9 +23,11 @@ namespace PedidoFacil.Infrastructure.Repositories
             throw new NotImplementedException();
         }
 
-        public Task<Produto?> Cadastrar(Produto produto)
+        public async Task<Produto?> Cadastrar(Produto produto)
         {
-            throw new NotImplementedException();
+            await _context.Produtos.AddAsync(produto);
+            await _context.SaveChangesAsync();
+            return produto;
         }
 
         public Task Deletar(Produto produto)
