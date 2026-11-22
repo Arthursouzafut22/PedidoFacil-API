@@ -7,6 +7,6 @@
         decimal Preco,
         bool Disponivel,
         string ImagemUrl,
-        Guid CategoriaId
+        string Categoria
     );
 }

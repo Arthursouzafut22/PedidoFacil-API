@@ -4,6 +4,7 @@ using PedidoFacil.Application.DTOS.Produto;
 using PedidoFacil.Application.Interfaces;
 using PedidoFacil.Application.Mappers;
 using PedidoFacil.Domain.Interfaces;
+using PedidoFacil.Domain.Models;
 using ProdutoModel = PedidoFacil.Domain.Models.Produto;
 
 namespace PedidoFacil.Application.Services.Produto
@@ -18,7 +19,8 @@ namespace PedidoFacil.Application.Services.Produto
             {
                 "image/jpeg",
                 "image/png",
-                "image/webp"
+                "image/webp",
+                "image/avif"
             };
 
         public ProdutoService(
@@ -56,13 +58,19 @@ namespace PedidoFacil.Application.Services.Produto
             );
 
             var produto = ProdutoMapper.ModeloProduto(dto, imagemUrl, usuarioId);
-
             var criarProduto = await _repository.Cadastrar(produto);
             var resposta = ProdutoMapper.MapearParaProdutoRespostaDTO(criarProduto!);
 
             return ApiResposta<ProdutoRespostaDTO>.Ok(resposta, RespostaMensagem.ProdutoCadastradoComSucesso);
-
         }
 
+        public async Task<ApiResposta<ListaPaginada<ProdutoRespostaDTO>>> BuscarProdutos(
+            int pagina, int tamanho, Guid? categoriaId = null, string? busca = null)
+        {
+            var produtos = await _repository.BuscarProdutos(pagina, tamanho, categoriaId, busca);
+            var respostas = produtos.Mapear(x => ProdutoMapper.MapearParaProdutoRespostaDTO(x));
+
+            return ApiResposta<ListaPaginada<ProdutoRespostaDTO>>.Ok(respostas, "Produtos retornados com sucesso.");
+        }
     }
 }

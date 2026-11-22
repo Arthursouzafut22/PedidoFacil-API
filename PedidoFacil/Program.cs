@@ -1,3 +1,4 @@
+using PedidoFacil.Infrastructure.Middlewares;
 using PedidoFacil.Infrastructure.Settings;
 using PedidoFacil.Infrastructure.Swagger;
 
@@ -22,6 +23,7 @@ if (app.Environment.IsDevelopment())
     });
 }
 
+app.UseMiddleware<GlobalExceptionMiddleware>();
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();

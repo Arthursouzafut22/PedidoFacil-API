@@ -1,4 +1,5 @@
-﻿using PedidoFacil.Domain.Interfaces;
+﻿using Microsoft.EntityFrameworkCore;
+using PedidoFacil.Domain.Interfaces;
 using PedidoFacil.Domain.Models;
 using PedidoFacil.Infrastructure.Data;
 
@@ -18,9 +19,24 @@ namespace PedidoFacil.Infrastructure.Repositories
             throw new NotImplementedException();
         }
 
-        public Task<IEnumerable<Produto>> BuscarProdutos()
+        public async Task<ListaPaginada<Produto>> BuscarProdutos(
+            int pagina, int tamanho, Guid? categoriaId = null, string? busca = null)
         {
-            throw new NotImplementedException();
+            if (pagina < 1) pagina = 1;
+            if (tamanho < 1) tamanho = 10;
+            if (tamanho > 100) tamanho = 100;
+
+            var consulta = _context.Produtos.Include(x => x.Categoria).AsNoTracking();
+
+            if (categoriaId.HasValue)
+                consulta = consulta.Where(p => p.CategoriaId == categoriaId);
+
+            if (!string.IsNullOrWhiteSpace(busca))
+                consulta = consulta.Where(p => p.Nome.Contains(busca));
+
+            consulta = consulta.OrderBy(p => p.DataCriacao);
+
+            return await ListaPaginada<Produto>.CriarAsync(consulta, pagina, tamanho);
         }
 
         public async Task<Produto?> Cadastrar(Produto produto)

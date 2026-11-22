@@ -28,7 +28,7 @@ namespace PedidoFacil.Application.Mappers
                    produto.Preco,
                    produto.Disponivel,
                    produto.ImagemUrl,
-                   produto.CategoriaId
+                   produto.Categoria.Nome
                 );
         }
     }

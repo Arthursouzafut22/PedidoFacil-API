@@ -2,24 +2,18 @@
 using Microsoft.AspNetCore.Mvc;
 using PedidoFacil.Application.DTOS.Categoria;
 using PedidoFacil.Application.Interfaces;
+using PedidoFacil.Extensions;
 
 namespace PedidoFacil.Controllers
 {
     [ApiController]
     [Route("api/categorias")]
-    public class CategoriasController : ControllerBase
+    public class CategoriasController(ICategoriaService service) : ControllerBase
     {
-        private readonly ICategoriaService _service;
-
-        public CategoriasController(ICategoriaService service)
-        {
-            _service = service;
-        }
-
         [HttpGet]
         public async Task<ActionResult> BuscarTodasCategoria()
         {
-            var categorias = await _service.BuscarTodasCategoria();
+            var categorias = await service.BuscarTodasCategoria();
             return StatusCode(categorias.StatusCode, categorias);
         }
 
@@ -27,7 +21,7 @@ namespace PedidoFacil.Controllers
         [Authorize(Roles = "Administrador")]
         public async Task<ActionResult> BuscarCategoriaPorId(Guid? id)
         {
-            var categoria = await _service.BuscarCategoriaPorId(id);
+            var categoria = await service.BuscarCategoriaPorId(id);
             return StatusCode(categoria.StatusCode, categoria);
         }
 
@@ -35,8 +29,7 @@ namespace PedidoFacil.Controllers
         [Authorize(Roles = "Administrador")]
         public async Task<ActionResult> CadastrarCategoria([FromBody] CriarCategoriaDTO dto)
         {
-            var usuarioId = User.FindFirst("id")!.Value;
-            var categoria = await _service.CadastrarCategoria(dto, Guid.Parse(usuarioId));
+            var categoria = await service.CadastrarCategoria(dto, User.GetId());
             return StatusCode(categoria.StatusCode, categoria);
         }
 
@@ -44,8 +37,7 @@ namespace PedidoFacil.Controllers
         [Authorize(Roles = "Administrador")]
         public async Task<ActionResult> AtualizarCategoria(Guid? id, [FromBody] AtualizarCategoriaDTO dto)
         {
-            var usuarioId = User.FindFirst("id")!.Value;
-            var categoria = await _service.AtualizarCategoria(dto, id, Guid.Parse(usuarioId));
+            var categoria = await service.AtualizarCategoria(dto, id, User.GetId());
             return StatusCode(categoria.StatusCode, categoria);
         }
 
@@ -53,8 +45,7 @@ namespace PedidoFacil.Controllers
         [Authorize(Roles = "Administrador")]
         public async Task<ActionResult> DeletarCategoria(Guid id)
         {
-            var usuarioId = User.FindFirst("id")!.Value;
-            var categoria = await _service.DeletarCategoria(id, Guid.Parse(usuarioId));
+            var categoria = await service.DeletarCategoria(id, User.GetId());
             return StatusCode(categoria.StatusCode, categoria);
         }
     }

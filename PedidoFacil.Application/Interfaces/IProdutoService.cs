@@ -1,5 +1,6 @@
 ﻿using PedidoFacil.Application.Common.Responses;
 using PedidoFacil.Application.DTOS.Produto;
+using PedidoFacil.Domain.Models;
 
 namespace PedidoFacil.Application.Interfaces
 {
@@ -7,5 +8,7 @@ namespace PedidoFacil.Application.Interfaces
     {
         Task<ApiResposta<ProdutoRespostaDTO>> CadastrarProduto(
             CadastrarProdutoDTO dto, Guid usuarioId, CancellationToken ct);
+        Task<ApiResposta<ListaPaginada<ProdutoRespostaDTO>>> BuscarProdutos(
+            int pagina, int tamanho, Guid? categoriaId = null, string? busca = null);
     }
 }

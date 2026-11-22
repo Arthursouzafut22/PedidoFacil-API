@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using PedidoFacil.Application.DTOS.Produto;
 using PedidoFacil.Application.Interfaces;
+using PedidoFacil.Domain.Models;
+using PedidoFacil.Extensions;
 
 namespace PedidoFacil.Controllers
 {
@@ -16,14 +18,24 @@ namespace PedidoFacil.Controllers
             _service = service;
         }
 
+        [HttpGet]
+        public async Task<IActionResult> BuscarProdutos(
+           [FromQuery] Guid categoriaId,
+           [FromQuery] int pagina = 1,
+           [FromQuery] int tamanho = 10,
+           [FromQuery] string? busca = null)
+        {
+            var produtos = await _service.BuscarProdutos(pagina, tamanho, categoriaId, busca);
+            return StatusCode(produtos.StatusCode, produtos);
+        }
+
         [HttpPost]
         [Consumes("multipart/form-data")]
         [Authorize(Roles = "Administrador")]
         public async Task<IActionResult> CadastrarProduto(
             [FromForm] CadastrarProdutoDTO dto, CancellationToken ct)
         {
-            var usuarioId = User.FindFirst("id")!.Value;
-            var produto = await _service.CadastrarProduto(dto, Guid.Parse(usuarioId), ct);
+            var produto = await _service.CadastrarProduto(dto, User.GetId(), ct);
             return StatusCode(produto.StatusCode, produto);
         }
     }
