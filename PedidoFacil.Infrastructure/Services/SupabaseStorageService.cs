@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Options;
 using PedidoFacil.Application.Interfaces;
 using PedidoFacil.Infrastructure.Settings;
+using Supabase.Storage;
 using System.Net.Http.Headers;
 
 namespace PedidoFacil.Infrastructure.Services
@@ -9,15 +10,18 @@ namespace PedidoFacil.Infrastructure.Services
     public class SupabaseStorageService : ISupabaseStorageService
     {
         private readonly HttpClient _http;
+        private readonly Supabase.Client _supabase;
         private readonly SupabaseSettings _settings;
         private readonly ILogger<SupabaseStorageService> _logger;
 
         public SupabaseStorageService(
+            Supabase.Client supabase,
             HttpClient http,
             IOptions<SupabaseSettings> options,
             ILogger<SupabaseStorageService> logger)
         {
             _http = http;
+            _supabase = supabase;
             _settings = options.Value;
             _logger = logger;
         }
@@ -54,6 +58,57 @@ namespace PedidoFacil.Infrastructure.Services
             }
 
             return $"{_settings.Url}/storage/v1/object/public/{_settings.Bucket}/{nomeArquivo}";
+        }
+
+        public async Task<string> AtualizarImagemAsync(
+        string? urlImagemAntiga,
+        Stream arquivo,
+        string nomeOriginal,
+        string contentType,
+        CancellationToken ct = default)
+        {
+            var extensao = Path.GetExtension(nomeOriginal);
+            var nomeNovoArquivo = $"{Guid.NewGuid()}{extensao}";
+
+            using var ms = new MemoryStream();
+            await arquivo.CopyToAsync(ms, ct);
+
+            var bucket = _supabase.Storage.From(_settings.Bucket);
+
+            await bucket.Upload(ms.ToArray(), nomeNovoArquivo,
+                new Supabase.Storage.FileOptions
+                {
+                    ContentType = contentType,
+                    Upsert = false
+                });
+
+           
+            if (!string.IsNullOrEmpty(urlImagemAntiga))
+            {
+                var pathAntigo = ExtrairPath(urlImagemAntiga);
+
+                if (pathAntigo is not null)
+                {
+                    try
+                    {
+                        await bucket.Remove(new List<string> { pathAntigo });
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogWarning(ex, "Falha ao remover imagem antiga {Path}", pathAntigo);
+                    }
+                }
+            }
+
+            return bucket.GetPublicUrl(nomeNovoArquivo);
+        }
+
+        private string? ExtrairPath(string url)
+        {
+            var marcador = $"/{_settings.Bucket}/";
+            var index = url.IndexOf(marcador, StringComparison.Ordinal);
+
+            return index < 0 ? null : url[(index + marcador.Length)..];
         }
     }
 }

@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Mvc;
 using PedidoFacil.Application.DTOS.Produto;
 using PedidoFacil.Application.Interfaces;
-using PedidoFacil.Domain.Models;
 using PedidoFacil.Extensions;
 
 namespace PedidoFacil.Controllers
@@ -38,5 +37,32 @@ namespace PedidoFacil.Controllers
             var produto = await _service.CadastrarProduto(dto, User.GetId(), ct);
             return StatusCode(produto.StatusCode, produto);
         }
+
+        [HttpGet("{id?}")]
+        public async Task<IActionResult> BuscarProdutoPorId(Guid? id)
+        {
+            var produto = await _service.BuscarProdutoPorId(id);
+            return StatusCode(produto.StatusCode, produto);
+        }
+
+        [HttpPut("{id?}")]
+        [Consumes("multipart/form-data")]
+        [Authorize(Roles = "Administrador")]
+        public async Task<IActionResult> AtualizarProduto(
+           [FromForm] AtualizarProdutoDTO dto,
+           [FromRoute] Guid? id,
+           CancellationToken ct)
+        {
+            var produto = await _service.AtualizarProduto(dto, id, User.GetId(), ct);
+            return StatusCode(produto.StatusCode, produto);
+        }
+
+        [HttpPatch("{id?}/disponibilidade")]
+        [Authorize(Roles = "Administrador")]
+        public async Task<IActionResult> AtualizarDisponibilidadeProduto(Guid? id)
+        {
+            return StatusCode(201);
+        }
+
     }
 }

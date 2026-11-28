@@ -9,14 +9,16 @@ namespace PedidoFacil.Infrastructure.Repositories
     {
         private readonly AppDbContext _context;
         public ProdutoRepository(AppDbContext context) => _context = context;
-        public Task<Produto?> Atualizar(Produto produto)
+        public async Task<Produto?> Atualizar(Produto produto)
         {
-            throw new NotImplementedException();
+            _context.Produtos.Update(produto);
+            await _context.SaveChangesAsync();
+            return produto;
         }
 
-        public Task<Produto?> BuscarProdutoPorId(Guid? id)
+        public async Task<Produto?> BuscarProdutoPorId(Guid? id)
         {
-            throw new NotImplementedException();
+            return await _context.Produtos.Include(p => p.Categoria).FirstOrDefaultAsync(p => p.Id == id);
         }
 
         public async Task<ListaPaginada<Produto>> BuscarProdutos(
@@ -26,7 +28,7 @@ namespace PedidoFacil.Infrastructure.Repositories
             if (tamanho < 1) tamanho = 10;
             if (tamanho > 100) tamanho = 100;
 
-            var consulta = _context.Produtos.Include(x => x.Categoria).AsNoTracking();
+            var consulta = _context.Produtos.Include(p => p.Categoria).AsNoTracking();
 
             if (categoriaId.HasValue)
                 consulta = consulta.Where(p => p.CategoriaId == categoriaId);
@@ -43,12 +45,13 @@ namespace PedidoFacil.Infrastructure.Repositories
         {
             await _context.Produtos.AddAsync(produto);
             await _context.SaveChangesAsync();
-            return produto;
+            return await BuscarProdutoPorId(produto.Id);
         }
 
-        public Task Deletar(Produto produto)
+        public async Task Deletar(Produto produto)
         {
-            throw new NotImplementedException();
+            _context.Produtos.Remove(produto);
+            await _context.SaveChangesAsync();
         }
     }
 }

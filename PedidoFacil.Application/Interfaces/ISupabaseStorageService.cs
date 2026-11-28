@@ -7,5 +7,11 @@
         string nomeOriginal,
         string contentType,
         CancellationToken ct = default);
+        Task<string> AtualizarImagemAsync(
+        string? urlImagemAntiga,
+        Stream arquivo,
+        string nomeOriginal,
+        string contentType,
+        CancellationToken ct = default);
     }
 }

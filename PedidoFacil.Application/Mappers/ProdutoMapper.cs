@@ -23,6 +23,7 @@ namespace PedidoFacil.Application.Mappers
         {
             return new ProdutoRespostaDTO
                 (
+                   produto.Id,
                    produto!.Nome,
                    produto.Descricao,
                    produto.Preco,

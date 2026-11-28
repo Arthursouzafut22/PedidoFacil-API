@@ -25,5 +25,10 @@
         public static string ImagemNaoEnviada { get; } = "A imagem não foi informada. Envie uma imagem no formato JPEG, " +
             "PNG ou WebP.";
         public static string ProdutoCadastradoComSucesso { get; } = "Produto cadastrado com sucesso.";
+        public static string IdProdutoAusenteNaUrl { get; } = "O ID do produto não foi informado na URL.";
+        public static string ProdutoNaoEncontrado { get; } = "Produto não localizado. Verifique se o ID está correto.";
+        public static string ProdutosRetornadoComSucesso { get; } = "Produto retornado com sucesso.";
+        public static string TamanhoImagem { get; } = "O arquivo deve ter no máximo 5 MB.";
+        public static string AtualizadoComSucesso { get; } = "Produto atualizado com sucesso.";
     }
 }
