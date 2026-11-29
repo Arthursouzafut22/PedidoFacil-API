@@ -26,5 +26,12 @@ namespace PedidoFacil.Infrastructure.Repositories
         {
             return await _context.RefreshToken.FirstOrDefaultAsync(x => x.Token == token);
         }
+
+        public async Task RevogarTodosRefreshTokens(Guid usuarioId)
+        {
+            await _context.RefreshToken
+                 .Where(x => x.ClienteId == usuarioId && !x.EstaRevogado)
+                 .ExecuteUpdateAsync(s => s.SetProperty(x => x.EstaRevogado, true));
+        }
     }
 }

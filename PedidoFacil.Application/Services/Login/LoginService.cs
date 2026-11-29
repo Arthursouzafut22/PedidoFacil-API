@@ -65,9 +65,9 @@ namespace PedidoFacil.Application.Services.Login
                 return ApiResposta<TokenRespostaDTO>.Unauthorized(RespostaMensagem.RefreshTokenExpiradoOuInvalido);
             }
 
-            var cliente = await _repository.EncontrarUsuarioPorId(obterRefreshToken.ClienteId);
+            var usuario = await _repository.EncontrarUsuarioPorId(obterRefreshToken.ClienteId);
 
-            if (cliente is null)
+            if (usuario is null)
             {
                 _logger.LogWarning("Tentativa de renovação de token com cliente inexistente.");
                 return ApiResposta<TokenRespostaDTO>.NotFound(RespostaMensagem.ClienteNaoEncontrado);
@@ -76,7 +76,7 @@ namespace PedidoFacil.Application.Services.Login
             obterRefreshToken.EstaRevogado = true;
             await _refreshTokens.Atualizar(obterRefreshToken);
 
-            var token = await GerarTokens(cliente);
+            var token = await GerarTokens(usuario);
 
             return ApiResposta<TokenRespostaDTO>.Ok(token, RespostaMensagem.LoginRealizadoComSucesso);
         }
@@ -96,6 +96,37 @@ namespace PedidoFacil.Application.Services.Login
             await _refreshTokens.Adicionar(refresh);
 
             return new TokenRespostaDTO(accessToken, refreshToken);
+        }
+
+        public async Task<ApiResposta<string>> AlterarSenha(AlterarSenhaDTO dto, Guid usuarioId)
+        {
+            var usuario = await _repository.EncontrarUsuarioPorId(usuarioId);
+
+            if (usuario is null)
+            {
+                _logger.LogWarning("Falha ao alterar senha: usuário inexistente. UserId: {UserId}", usuarioId);
+                return ApiResposta<string>.NotFound(RespostaMensagem.ClienteNaoEncontrado);
+            }
+
+            if (!BcryptService.VerificarSenha(dto.SenhaAtual, usuario.SenhaHash))
+            {
+                _logger.LogWarning("Falha ao alterar senha: senha atual incorreta. UserId: {UserId}", usuarioId);
+                return ApiResposta<string>.BadRequest(RespostaMensagem.SenhaAtualIncorreta);
+            }
+
+            if (BcryptService.VerificarSenha(dto.SenhaNova, usuario.SenhaHash))
+            {
+                return ApiResposta<string>.BadRequest(RespostaMensagem.NovaSenhaIgualAtual);
+            }
+
+            var novaSenhaHash = BcryptService.GerarHashSenha(dto.SenhaNova);
+
+            usuario.SenhaHash = novaSenhaHash;
+            await _repository.Atualizar(usuario);
+            await _refreshTokens.RevogarTodosRefreshTokens(usuarioId);
+
+            _logger.LogInformation("Senha alterada com sucesso. UserId: {UserId}", usuarioId);
+            return ApiResposta<string>.Ok(null, "Senha alterada com sucesso.");
         }
 
     }

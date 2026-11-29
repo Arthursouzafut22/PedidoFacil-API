@@ -7,5 +7,6 @@ namespace PedidoFacil.Domain.Interfaces
         Task<RefreshToken?> ObterPorTokenAsync(string token);
         Task Adicionar(RefreshToken refreshToken);
         Task Atualizar(RefreshToken refreshToken);
+        Task RevogarTodosRefreshTokens(Guid usuarioId);
     }
 }

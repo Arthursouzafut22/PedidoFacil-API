@@ -26,5 +26,14 @@ namespace PedidoFacil.Application.Interfaces
             Guid usuarioId,
             CancellationToken ct
         );
+        Task<ApiResposta<ProdutoRespostaDTO>> AtualizarDisponibilidadeProduto(
+            AtualizarDisponibilidadeDTO dto,
+            Guid? id,
+            Guid usuarioId
+        );
+        Task<ApiResposta<string>> DeletarProduto(
+            Guid? id,
+            CancellationToken ct
+        );
     }
 }

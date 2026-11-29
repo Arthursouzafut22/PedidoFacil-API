@@ -17,6 +17,13 @@ namespace PedidoFacil.Infrastructure.Repositories
             return usuario;
         }
 
+        public async Task<Usuario> Atualizar(Usuario usuario)
+        {
+            _context.Usuarios.Update(usuario);
+            await _context.SaveChangesAsync();
+            return usuario;
+        }
+
         public async Task<bool> EmailJaExiste(string email) =>
            await _context.Usuarios.AnyAsync(c => c.Email == email);
 

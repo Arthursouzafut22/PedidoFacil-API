@@ -16,6 +16,13 @@ namespace PedidoFacil.Infrastructure.Repositories
             return produto;
         }
 
+        public async Task<Produto?> AtualizarDisponibilidade(Produto produto)
+        {
+            _context.Produtos.Update(produto);
+            await _context.SaveChangesAsync();
+            return await BuscarProdutoPorId(produto.Id);
+        }
+
         public async Task<Produto?> BuscarProdutoPorId(Guid? id)
         {
             return await _context.Produtos.Include(p => p.Categoria).FirstOrDefaultAsync(p => p.Id == id);

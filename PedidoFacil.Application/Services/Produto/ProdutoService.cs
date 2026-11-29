@@ -162,11 +162,61 @@ namespace PedidoFacil.Application.Services.Produto
             produto.Disponivel = dto.Disponivel;
             produto.ImagemUrl = novaImagemUrl;
             produto.Preco = dto.Preco;
+            produto.AtualizadoPorUsuarioPorId = usuarioId;
+            produto.DataUltimaAlteracao = DateTime.UtcNow;
 
             var atualizar = await _repository.Atualizar(produto);
             var resposta = ProdutoMapper.MapearParaProdutoRespostaDTO(atualizar!);
 
             return ApiResposta<ProdutoRespostaDTO>.Ok(resposta, RespostaMensagem.AtualizadoComSucesso);
+        }
+
+        public async Task<ApiResposta<ProdutoRespostaDTO>> AtualizarDisponibilidadeProduto(
+            AtualizarDisponibilidadeDTO dto, 
+            Guid? id, 
+            Guid usuarioId)
+        {
+            if (id is null)
+            {
+                _logger.LogWarning("Tentativa de atualizar um produto sem informa o ID.");
+                return ApiResposta<ProdutoRespostaDTO>.BadRequest(RespostaMensagem.IdProdutoAusenteNaUrl);
+            }
+
+            var produto = await _repository.BuscarProdutoPorId(id);
+            if (produto is null)
+            {
+                _logger.LogWarning("Tentativa de atualizar um produto inexistente.");
+                return ApiResposta<ProdutoRespostaDTO>.BadRequest(RespostaMensagem.ProdutoNaoEncontrado);
+            }
+
+            produto.Disponivel = dto.Disponibilidade;
+            produto.AtualizadoPorUsuarioPorId = usuarioId;
+            produto.DataUltimaAlteracao = DateTime.UtcNow;
+
+            var atualizar = await _repository.AtualizarDisponibilidade(produto);
+            var resposta = ProdutoMapper.MapearParaProdutoRespostaDTO(atualizar!);
+
+            return ApiResposta<ProdutoRespostaDTO>.Ok(resposta, RespostaMensagem.AtualizadoComSucesso);
+        }
+
+        public async Task<ApiResposta<string>> DeletarProduto(Guid? id, CancellationToken ct)
+        {
+            if (id is null)
+            {
+                _logger.LogWarning("Tentativa de deletar um produto sem informa o ID.");
+                return ApiResposta<string>.BadRequest(RespostaMensagem.IdProdutoAusenteNaUrl);
+            }
+
+            var produto = await _repository.BuscarProdutoPorId(id);
+            if (produto is null)
+            {
+                _logger.LogWarning("Tentativa de deletar um produto inexistente.");
+                return ApiResposta<string>.BadRequest(RespostaMensagem.ProdutoNaoEncontrado);
+            }
+
+            await _supaBaseService.RemoverImagemAsync(produto.ImagemUrl, ct);
+            await _repository.Deletar(produto);
+            return ApiResposta<string>.Ok(null, RespostaMensagem.ExcluidoComSucesso);
         }
     }
 }

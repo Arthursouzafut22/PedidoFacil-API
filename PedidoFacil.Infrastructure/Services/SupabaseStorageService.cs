@@ -4,6 +4,7 @@ using PedidoFacil.Application.Interfaces;
 using PedidoFacil.Infrastructure.Settings;
 using Supabase.Storage;
 using System.Net.Http.Headers;
+using System.Net.Sockets;
 
 namespace PedidoFacil.Infrastructure.Services
 {
@@ -82,7 +83,7 @@ namespace PedidoFacil.Infrastructure.Services
                     Upsert = false
                 });
 
-           
+
             if (!string.IsNullOrEmpty(urlImagemAntiga))
             {
                 var pathAntigo = ExtrairPath(urlImagemAntiga);
@@ -101,6 +102,26 @@ namespace PedidoFacil.Infrastructure.Services
             }
 
             return bucket.GetPublicUrl(nomeNovoArquivo);
+        }
+
+        public async Task RemoverImagemAsync(string imagemUrl, CancellationToken ct)
+        {
+            if (string.IsNullOrWhiteSpace(imagemUrl))
+                return;
+
+            ct.ThrowIfCancellationRequested();
+
+            var caminho = ExtrairPath(imagemUrl);
+            var bucket = _supabase.Storage.From(_settings.Bucket);
+
+            try
+            {
+                await bucket.Remove(new List<string> { caminho });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Falha ao remover imagem {Caminho}", caminho);
+            }
         }
 
         private string? ExtrairPath(string url)

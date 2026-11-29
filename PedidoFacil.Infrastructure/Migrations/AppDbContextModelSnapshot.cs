@@ -130,10 +130,16 @@ namespace PedidoFacil.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<Guid>("AtualizadoPorUsuarioPorId")
+                        .HasColumnType("uuid");
+
                     b.Property<Guid>("CategoriaId")
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("DataCriacao")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("DataUltimaAlteracao")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("Descricao")

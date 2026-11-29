@@ -13,5 +13,6 @@
         string nomeOriginal,
         string contentType,
         CancellationToken ct = default);
+        Task RemoverImagemAsync(string imagemUrl, CancellationToken ct);
     }
 }

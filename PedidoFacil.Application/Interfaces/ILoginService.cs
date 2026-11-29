@@ -7,5 +7,6 @@ namespace PedidoFacil.Application.Interfaces
     {
         Task<ApiResposta<LoginRespostaDTO>> Login(LoginDTO dto);
         Task<ApiResposta<TokenRespostaDTO>> Refresh(string refreshToken);
+        Task<ApiResposta<string>> AlterarSenha(AlterarSenhaDTO dto, Guid usuarioId);
     }
 }

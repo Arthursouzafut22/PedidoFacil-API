@@ -30,5 +30,8 @@
         public static string ProdutosRetornadoComSucesso { get; } = "Produto retornado com sucesso.";
         public static string TamanhoImagem { get; } = "O arquivo deve ter no máximo 5 MB.";
         public static string AtualizadoComSucesso { get; } = "Produto atualizado com sucesso.";
+        public static string ExcluidoComSucesso { get; } = "Produto excluído com sucesso.";
+        public static string SenhaAtualIncorreta { get; } = "A senha é inválida. Informe a senha correta.";
+        public static string NovaSenhaIgualAtual { get; } = "A nova senha deve ser diferente da senha atual.";
     }
 }

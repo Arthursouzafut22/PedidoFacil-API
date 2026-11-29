@@ -59,9 +59,19 @@ namespace PedidoFacil.Controllers
 
         [HttpPatch("{id?}/disponibilidade")]
         [Authorize(Roles = "Administrador")]
-        public async Task<IActionResult> AtualizarDisponibilidadeProduto(Guid? id)
+        public async Task<IActionResult> AtualizarDisponibilidadeProduto(
+            [FromBody] AtualizarDisponibilidadeDTO dto, Guid? id)
         {
-            return StatusCode(201);
+            var produto = await _service.AtualizarDisponibilidadeProduto(dto, id, User.GetId());
+            return StatusCode(produto.StatusCode, produto);
+        }
+
+        [HttpDelete("{id?}")]
+        [Authorize(Roles = "Administrador")]
+        public async Task<IActionResult> DeletarProduto(Guid? id, CancellationToken ct)
+        {
+            var produto = await _service.DeletarProduto(id, ct);
+            return StatusCode(produto.StatusCode, produto);
         }
 
     }

@@ -1,7 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using PedidoFacil.Application.DTOS.Cliente;
 using PedidoFacil.Application.DTOS.Login;
 using PedidoFacil.Application.Interfaces;
+using PedidoFacil.Extensions;
 
 namespace PedidoFacil.Controllers
 {
@@ -9,19 +11,19 @@ namespace PedidoFacil.Controllers
     [Route("api/autenticacao")]
     public class AutenticacaoController : ControllerBase
     {
-        private readonly IUsuarioService _clienteservice;
+        private readonly IUsuarioService _usuarioService;
         private readonly ILoginService _loginService;
         public AutenticacaoController(IUsuarioService service, ILoginService loginService)
         {
-            _clienteservice = service;
+            _usuarioService = service;
             _loginService = loginService;
         }
 
         [HttpPost("registrar")]
         public async Task<ActionResult> Registrar([FromBody] CriarUsuarioDTO dto)
         {
-            var cliente = await _clienteservice.Registrar(dto);
-            return StatusCode(cliente.StatusCode, cliente);
+            var usuario = await _usuarioService.Registrar(dto);
+            return StatusCode(usuario.StatusCode, usuario);
         }
 
         [HttpPost("login")]
@@ -36,6 +38,17 @@ namespace PedidoFacil.Controllers
         {
             var refresh = await _loginService.Refresh(refreshToken.RefreshToken);
             return StatusCode(refresh.StatusCode, refresh);
+        }
+
+        [HttpPatch("alterar-senha")]
+        [Authorize]
+        [EndpointSummary("Altera a senha do usuário autenticado")]
+        [EndpointDescription("Permite que o usuário logado altere sua senha, " +
+            "desde que informe corretamente a senha atual.")]
+        public async Task<IActionResult> AlterarSenha([FromBody] AlterarSenhaDTO dto)
+        {
+            var usuario = await _loginService.AlterarSenha(dto, User.GetId());
+            return StatusCode(usuario.StatusCode, usuario);
         }
     }
 }
