@@ -38,8 +38,9 @@ namespace PedidoFacil.Infrastructure.Swagger
                     {
                         "Autenticacao" => new[] { "Autenticação" },
                         "Categorias" => new[] { "Categorias" },
-                        "Candidacys" => new[] { "Candidaturas" },
+                        "Cardapio" => new[] { "Cardápio" },
                         "Produtos" => new[] { "Produtos" },
+                        //"Cardápio" => new[] { "Produtos" },
                         _ => new[] { controller! }
                     };
                 });

@@ -5,7 +5,6 @@ using PedidoFacil.Application.Interfaces;
 using PedidoFacil.Application.Mappers;
 using PedidoFacil.Domain.Interfaces;
 using PedidoFacil.Domain.Models;
-using ProdutoModel = PedidoFacil.Domain.Models.Produto;
 
 namespace PedidoFacil.Application.Services.Produto
 {

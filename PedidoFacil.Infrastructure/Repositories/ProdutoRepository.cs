@@ -5,27 +5,25 @@ using PedidoFacil.Infrastructure.Data;
 
 namespace PedidoFacil.Infrastructure.Repositories
 {
-    public class ProdutoRepository : IProdutoRepository
+    public class ProdutoRepository(AppDbContext context) : IProdutoRepository
     {
-        private readonly AppDbContext _context;
-        public ProdutoRepository(AppDbContext context) => _context = context;
         public async Task<Produto?> Atualizar(Produto produto)
         {
-            _context.Produtos.Update(produto);
-            await _context.SaveChangesAsync();
+            context.Produtos.Update(produto);
+            await context.SaveChangesAsync();
             return produto;
         }
 
         public async Task<Produto?> AtualizarDisponibilidade(Produto produto)
         {
-            _context.Produtos.Update(produto);
-            await _context.SaveChangesAsync();
+            context.Produtos.Update(produto);
+            await context.SaveChangesAsync();
             return await BuscarProdutoPorId(produto.Id);
         }
 
         public async Task<Produto?> BuscarProdutoPorId(Guid? id)
         {
-            return await _context.Produtos.Include(p => p.Categoria).FirstOrDefaultAsync(p => p.Id == id);
+            return await context.Produtos.Include(p => p.Categoria).FirstOrDefaultAsync(p => p.Id == id);
         }
 
         public async Task<ListaPaginada<Produto>> BuscarProdutos(
@@ -35,7 +33,7 @@ namespace PedidoFacil.Infrastructure.Repositories
             if (tamanho < 1) tamanho = 10;
             if (tamanho > 100) tamanho = 100;
 
-            var consulta = _context.Produtos.Include(p => p.Categoria).AsNoTracking();
+            var consulta = context.Produtos.Include(p => p.Categoria).AsNoTracking();
 
             if (categoriaId.HasValue)
                 consulta = consulta.Where(p => p.CategoriaId == categoriaId);
@@ -50,15 +48,15 @@ namespace PedidoFacil.Infrastructure.Repositories
 
         public async Task<Produto?> Cadastrar(Produto produto)
         {
-            await _context.Produtos.AddAsync(produto);
-            await _context.SaveChangesAsync();
+            await context.Produtos.AddAsync(produto);
+            await context.SaveChangesAsync();
             return await BuscarProdutoPorId(produto.Id);
         }
 
         public async Task Deletar(Produto produto)
         {
-            _context.Produtos.Remove(produto);
-            await _context.SaveChangesAsync();
+            context.Produtos.Remove(produto);
+            await context.SaveChangesAsync();
         }
     }
 }

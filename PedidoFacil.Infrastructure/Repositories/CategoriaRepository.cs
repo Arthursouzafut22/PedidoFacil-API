@@ -5,43 +5,41 @@ using PedidoFacil.Infrastructure.Data;
 
 namespace PedidoFacil.Infrastructure.Repositories
 {
-    public class CategoriaRepository : ICategoriaRepository
+    public class CategoriaRepository(AppDbContext context) : ICategoriaRepository
     {
-        private readonly AppDbContext _context;
-        public CategoriaRepository(AppDbContext context) => _context = context;
         public async Task<Categoria?> Atualizar(Categoria categoria)
         {
-            _context.Categorias.Update(categoria);
-            await _context.SaveChangesAsync();
+            context.Categorias.Update(categoria);
+            await context.SaveChangesAsync();
             return categoria;
         }
 
         public async Task<Categoria?> BuscarCategoriaPorId(Guid? id)
         {
-            return await _context.Categorias.FirstOrDefaultAsync(x => x.Id == id);
+            return await context.Categorias.FirstOrDefaultAsync(x => x.Id == id);
         }
 
         public async Task<IEnumerable<Categoria>> BuscarCategorias()
         {
-            return await _context.Categorias.ToListAsync();
+            return await context.Categorias.ToListAsync();
         }
 
         public async Task<Categoria?> Cadastrar(Categoria categoria)
         {
-            await _context.Categorias.AddAsync(categoria);
-            await _context.SaveChangesAsync();
+            await context.Categorias.AddAsync(categoria);
+            await context.SaveChangesAsync();
             return categoria;
         }
 
         public async Task Deletar(Categoria categoria)
         {
-            _context.Categorias.Remove(categoria);
-            await _context.SaveChangesAsync();
+            context.Categorias.Remove(categoria);
+            await context.SaveChangesAsync();
         }
 
         public async Task<Categoria?> EncontrarCategoriaPorNome(string nome, Guid? usuarioId)
         {
-            return await _context.Categorias.FirstOrDefaultAsync(x =>
+            return await context.Categorias.FirstOrDefaultAsync(x =>
                 x.Nome.ToLower() == nome.ToLower() &&
                 x.UsuarioId == usuarioId
             );
@@ -49,7 +47,7 @@ namespace PedidoFacil.Infrastructure.Repositories
 
         public async Task<Categoria?> EncontrarCategoriaPorOrdem(int ordem, Guid? usuarioId)
         {
-            return await _context.Categorias.FirstOrDefaultAsync(x =>
+            return await context.Categorias.FirstOrDefaultAsync(x =>
                 x.Ordem == ordem &&
                 x.UsuarioId == usuarioId
             );

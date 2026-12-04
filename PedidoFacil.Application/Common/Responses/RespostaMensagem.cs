@@ -33,5 +33,6 @@
         public static string ExcluidoComSucesso { get; } = "Produto excluído com sucesso.";
         public static string SenhaAtualIncorreta { get; } = "A senha é inválida. Informe a senha correta.";
         public static string NovaSenhaIgualAtual { get; } = "A nova senha deve ser diferente da senha atual.";
+        public static string CardapioListadoComSucesso { get; } = "Cardápio listado com sucesso.";
     }
 }
