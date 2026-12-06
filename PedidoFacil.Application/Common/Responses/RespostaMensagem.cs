@@ -10,7 +10,8 @@
         public static string LoginRealizadoComSucesso { get; } = "Login realizado com sucesso.";
         public static string RefreshTokenExpiradoOuInvalido { get; } = "Refresh Token não encontrado ou expirado.";
         public static string CategoriaComNomeJaCadastrado { get; } = "Já existe uma categoria cadastrada com esse nome.";
-        public static string CategoriaComPosicaoJaCadastrada { get; } = "Já existe uma categoria cadastrada com essa posição.";
+        public static string CategoriaComPosicaoJaCadastrada { get; } = "Já existe uma categoria cadastrada com " +
+            "essa posição.";
         public static string CategoriaNaoEncontrada { get; } = "Nenhuma categoria encontrada.";
         public static string CategoriasRetornadasComSucesso { get; } = "Categorias obtidas com sucesso.";
         public static string CategoriaLocalizadaComSucesso { get; } = "Categoria localizada com sucesso.";
@@ -34,5 +35,8 @@
         public static string SenhaAtualIncorreta { get; } = "A senha é inválida. Informe a senha correta.";
         public static string NovaSenhaIgualAtual { get; } = "A nova senha deve ser diferente da senha atual.";
         public static string CardapioListadoComSucesso { get; } = "Cardápio listado com sucesso.";
+        public static string ProdutosDoPedidoNaoEncontrados { get; } = "Um ou mais produtos informados no pedido " +
+            "não foram encontrados.";
+        public static string PedidoCriadoComSucesso { get; } = "Pedido criado com sucesso.";
     }
 }

@@ -58,5 +58,13 @@ namespace PedidoFacil.Infrastructure.Repositories
             context.Produtos.Remove(produto);
             await context.SaveChangesAsync();
         }
+
+        public async Task<IEnumerable<Produto>> BuscarVariosProdutosPorId(List<Guid> arrId)
+        {
+            var produtos = await context.Produtos.AsNoTracking()
+                .Where(x => arrId.Contains(x.Id)).ToListAsync();
+
+            return produtos;
+        }
     }
 }

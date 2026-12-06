@@ -1,4 +1,5 @@
 ﻿using PedidoFacil.Domain.Models;
+using System.Collections;
 
 namespace PedidoFacil.Domain.Interfaces
 {
@@ -10,6 +11,7 @@ namespace PedidoFacil.Domain.Interfaces
         Task<Produto?> Cadastrar(Produto produto);
         Task<Produto?> Atualizar(Produto produto);
         Task<Produto?> AtualizarDisponibilidade(Produto produto);
+        Task<IEnumerable<Produto>> BuscarVariosProdutosPorId(List<Guid> arrId);
         Task Deletar(Produto produto);
     }
 }
