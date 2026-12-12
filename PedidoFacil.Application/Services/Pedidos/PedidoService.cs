@@ -61,18 +61,14 @@ namespace PedidoFacil.Application.Services.Pedidos
             return ApiResposta<PedidoRespostaDTO>.Ok(resposta, RespostaMensagem.PedidoCriadoComSucesso);
         }
 
-        public async Task<ApiResposta<MeusPedidosRespostaDTO>> MeusPedidos(Guid usuarioId)
+        public async Task<ApiResposta<ListaPaginada<PedidoItens>>> MeusPedidos
+            (int pagina, int tamanho, Guid usuarioId)
         {
-            var pedidos = await _pedidoRepository.BuscarTodosPedidos(usuarioId);
+            var pedidos = await _pedidoRepository.BuscarTodosMeusPedidos(pagina, tamanho, usuarioId);
+            var resposta = pedidos.Mapear(PedidoMapper.MapearParaPedidoItens);
 
-            if (!pedidos.Any())
-            {
-                return ApiResposta<MeusPedidosRespostaDTO>.Ok(null, RespostaMensagem.PedidosNaoEncontrados);
-            }
-
-            var resposta = PedidoMapper.MapearParaMeusPedidoRespostaDTO(pedidos);
-
-            return ApiResposta<MeusPedidosRespostaDTO>.Ok(resposta, RespostaMensagem.PedidosEncontradosComSucesso);
+            return ApiResposta<ListaPaginada<PedidoItens>>.Ok(
+                resposta, RespostaMensagem.PedidosEncontradosComSucesso);
         }
 
         public async Task<ApiResposta<PedidoRespostaDTO>> BuscarPedidoPorId(Guid? id, Guid usuarioId)

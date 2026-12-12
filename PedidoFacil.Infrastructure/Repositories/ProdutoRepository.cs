@@ -43,7 +43,7 @@ namespace PedidoFacil.Infrastructure.Repositories
 
             consulta = consulta.OrderBy(p => p.DataCriacao);
 
-            return await ListaPaginada<Produto>.CriarAsync(consulta, pagina, tamanho);
+            return await ListaPaginada<Produto>.CriarAsync(consulta, pagina, tamanho);//
         }
 
         public async Task<Produto?> Cadastrar(Produto produto)

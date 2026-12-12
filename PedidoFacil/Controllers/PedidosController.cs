@@ -5,6 +5,7 @@ using PedidoFacil.Application.DTOS.Pedido;
 using PedidoFacil.Application.Interfaces;
 using PedidoFacil.Domain.Models;
 using PedidoFacil.Extensions;
+using System.ComponentModel.DataAnnotations;
 
 namespace PedidoFacil.Controllers
 {
@@ -29,10 +30,18 @@ namespace PedidoFacil.Controllers
 
         [HttpGet]
         [Authorize]
-        public async Task<IActionResult> MeusPedidos()
+        [EndpointSummary("Lista os pedidos do usuário logado")]
+        [EndpointDescription("Retorna de forma paginada apenas os pedidos do usuário autenticado. " +
+            "O usuário é identificado pelo token, então não é necessário informar o id.")]
+        [ProducesResponseType(typeof(ApiResposta<ListaPaginada<PedidoItens>>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(ApiResposta<object>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<IActionResult> MeusPedidos(
+        [FromQuery, Range(1, int.MaxValue)] int pagina = 1,
+        [FromQuery, Range(1, 50)] int tamanho = 10)
         {
-            var pedido = await service.MeusPedidos(User.GetId());
-            return StatusCode(pedido.StatusCode, pedido);
+            var resposta = await service.MeusPedidos(pagina, tamanho, User.GetId());
+            return StatusCode(resposta.StatusCode, resposta);
         }
 
         [HttpGet("por-id/{id?}")]

@@ -81,7 +81,7 @@ namespace PedidoFacil.Application.Services.Produto
         )
         {
             var produtos = await _repository.BuscarProdutos(pagina, tamanho, categoriaId, busca);
-            var respostas = produtos.Mapear(x => ProdutoMapper.MapearParaProdutoRespostaDTO(x));
+            var respostas = produtos.Mapear(x => ProdutoMapper.MapearParaProdutoRespostaDTO(x));//
 
             return ApiResposta<ListaPaginada<ProdutoRespostaDTO>>.Ok(
                 respostas, RespostaMensagem.ProdutosRetornadoComSucesso);

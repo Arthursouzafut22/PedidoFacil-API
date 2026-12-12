@@ -11,10 +11,10 @@ namespace PedidoFacil.Application.Mappers
             {
                 Nome = dto.Nome,
                 Descricao = dto.Descricao,
-                Disponivel = dto.Disponivel,
+                Disponivel = dto.Disponivel!.Value,
                 Preco = dto.Preco,
                 ImagemUrl = imagemUrl,
-                CategoriaId = dto.CategoriaId,
+                CategoriaId = dto.CategoriaId!.Value,
                 UsuarioId = usuarioId
             };
         }

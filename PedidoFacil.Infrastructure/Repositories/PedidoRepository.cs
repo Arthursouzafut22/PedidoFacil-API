@@ -14,14 +14,17 @@ namespace PedidoFacil.Infrastructure.Repositories
             return pedido;
         }
 
-        public async Task<IEnumerable<Pedido>> BuscarTodosPedidos(Guid usuarioId)
+        public async Task<ListaPaginada<Pedido>> BuscarTodosMeusPedidos(int pagina, int tamanho, Guid usuarioId)
         {
-            var pedidos = await context.Pedidos
-                .Include(x => x.Itens)
-                .Where(x => x.ClienteId == usuarioId)
-                .ToListAsync();
+            if (pagina < 1) pagina = 1;
+            if (tamanho < 1) tamanho = 10;
+            if (tamanho > 100) tamanho = 100;
 
-            return pedidos;
+            var consulta = context.Pedidos.Include(p => p.Itens)
+                .Where(x => x.ClienteId == usuarioId).AsNoTracking();
+
+            consulta = consulta.OrderBy(p => p.DataCriacao);
+            return await ListaPaginada<Pedido>.CriarAsync(consulta, pagina, tamanho);
         }
 
         public async Task<Pedido?> BuscarPedidoPorId(Guid? id)

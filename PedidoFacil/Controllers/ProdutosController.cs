@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using PedidoFacil.Application.Common.Responses;
 using PedidoFacil.Application.DTOS.Produto;
 using PedidoFacil.Application.Interfaces;
 using PedidoFacil.Extensions;
@@ -31,6 +32,13 @@ namespace PedidoFacil.Controllers
         [HttpPost]
         [Consumes("multipart/form-data")]
         [Authorize(Roles = "Administrador")]
+        [EndpointSummary("Cadastra um produto")]
+        [EndpointDescription("Cadastra um novo produto no cardápio, com imagem. Disponível apenas para administradores.")]
+        [ProducesResponseType(typeof(ApiResposta<ProdutoRespostaDTO>), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(ApiResposta<object>), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(typeof(ApiResposta<object>), StatusCodes.Status404NotFound)]
         public async Task<IActionResult> CadastrarProduto(
             [FromForm] CadastrarProdutoDTO dto, CancellationToken ct)
         {

@@ -25,19 +25,14 @@ namespace PedidoFacil.Application.Mappers
             );
         }
 
-        public static MeusPedidosRespostaDTO MapearParaMeusPedidoRespostaDTO(
-            IEnumerable<Pedido> pedidos)
+        public static PedidoItens MapearParaPedidoItens(Pedido pedido)
         {
-            return new MeusPedidosRespostaDTO(
-                pedidos.Select(x => new PedidoItens(
-                    x.Id,
-                    x.Status,
-                    x.ValorTotal,
-                    x.Itens.Sum(q => q.Quantidade),
-                    x.DataCriacao
-                )).ToList()
-            );
+            return new PedidoItens(
+                pedido.Id,
+                pedido.Status,
+                pedido.ValorTotal,
+                pedido.Itens.Sum(i => i.Quantidade),
+                pedido.DataCriacao);
         }
-
     }
 }
