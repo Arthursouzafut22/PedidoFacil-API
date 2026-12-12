@@ -11,6 +11,7 @@ namespace PedidoFacil.Application.DTOS.Pedido
         DateTime DataCriacao,
         List<ItensPedidoResposta> Itens
     );
+
     public record ItensPedidoResposta
     (
         Guid ProdutoId,

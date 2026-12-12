@@ -38,5 +38,9 @@
         public static string ProdutosDoPedidoNaoEncontrados { get; } = "Um ou mais produtos informados no pedido " +
             "não foram encontrados.";
         public static string PedidoCriadoComSucesso { get; } = "Pedido criado com sucesso.";
+        public static string PedidosNaoEncontrados { get; } = "Nenhum pedido encontrado.";
+        public static string PedidosEncontradosComSucesso { get; } = "Pedidos encontrados com sucesso.";
+        public static string PedidoEncontradoComSucesso { get; } = "Pedido encontrado com sucesso.";
+        public static string AcessoNegadoAoPedido { get; } = "Você não tem permissão para acessar este pedido.";
     }
 }

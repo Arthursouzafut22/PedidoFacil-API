@@ -61,7 +61,7 @@ namespace PedidoFacil.Application.Services.Categoria
 
         public async Task<ApiResposta<CategoriaRespostaDTO>> BuscarCategoriaPorId(Guid? id)
         {
-            if (id is null)
+            if (id is null || id == Guid.Empty)
             {
                 _logger.LogWarning("Tentativa de consultar uma categoria sem informa o ID.");
                 return ApiResposta<CategoriaRespostaDTO>.BadRequest(RespostaMensagem.IdCategoriaAusenteNaUrl);
@@ -82,7 +82,7 @@ namespace PedidoFacil.Application.Services.Categoria
         public async Task<ApiResposta<CategoriaRespostaDTO>> AtualizarCategoria(
                AtualizarCategoriaDTO dto, Guid? id, Guid? usuarioId)
         {
-            if (id is null)
+            if (id is null || id == Guid.Empty)
             {
                 _logger.LogWarning("Tentativa de atualizar uma categoria sem informar o ID.");
                 return ApiResposta<CategoriaRespostaDTO>.BadRequest(RespostaMensagem.IdCategoriaAusenteNaUrl);
@@ -126,7 +126,7 @@ namespace PedidoFacil.Application.Services.Categoria
 
         public async Task<ApiResposta<CategoriaRespostaDTO>> DeletarCategoria(Guid? id, Guid? usuarioId)
         {
-            if (id is null)
+            if (id is null || id == Guid.Empty)
             {
                 _logger.LogWarning("Tentativa de atualizar uma categoria sem informar o ID.");
                 return ApiResposta<CategoriaRespostaDTO>.BadRequest(RespostaMensagem.IdCategoriaAusenteNaUrl);
@@ -141,7 +141,7 @@ namespace PedidoFacil.Application.Services.Categoria
 
             if (categoria.UsuarioId != usuarioId)
             {
-                _logger.LogWarning("Tentativa de atualizar uma categoria que não pertence a este administrador.");
+                _logger.LogWarning("Tentativa de deletar uma categoria que não pertence a este administrador.");
                 return ApiResposta<CategoriaRespostaDTO>.Unauthorized(RespostaMensagem.UsuarioSemPermissaoParaExcluir);
             }
 

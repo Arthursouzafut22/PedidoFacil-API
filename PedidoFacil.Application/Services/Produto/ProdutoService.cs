@@ -89,7 +89,7 @@ namespace PedidoFacil.Application.Services.Produto
 
         public async Task<ApiResposta<ProdutoRespostaDTO>> BuscarProdutoPorId(Guid? id)
         {
-            if (id is null)
+            if (id is null || id == Guid.Empty)
             {
                 _logger.LogWarning("Tentativa de consultar um produto sem informa o ID.");
                 return ApiResposta<ProdutoRespostaDTO>.BadRequest(RespostaMensagem.IdProdutoAusenteNaUrl);
@@ -114,7 +114,7 @@ namespace PedidoFacil.Application.Services.Produto
             CancellationToken ct
         )
         {
-            if (id is null)
+            if (id is null || id == Guid.Empty)
             {
                 _logger.LogWarning("Tentativa de atualizar um produto sem informa o ID.");
                 return ApiResposta<ProdutoRespostaDTO>.BadRequest(RespostaMensagem.IdProdutoAusenteNaUrl);
@@ -175,7 +175,7 @@ namespace PedidoFacil.Application.Services.Produto
             Guid? id, 
             Guid usuarioId)
         {
-            if (id is null)
+            if (id is null || id == Guid.Empty)
             {
                 _logger.LogWarning("Tentativa de atualizar um produto sem informa o ID.");
                 return ApiResposta<ProdutoRespostaDTO>.BadRequest(RespostaMensagem.IdProdutoAusenteNaUrl);
@@ -200,7 +200,7 @@ namespace PedidoFacil.Application.Services.Produto
 
         public async Task<ApiResposta<string>> DeletarProduto(Guid? id, CancellationToken ct)
         {
-            if (id is null)
+            if (id is null || id == Guid.Empty)
             {
                 _logger.LogWarning("Tentativa de deletar um produto sem informa o ID.");
                 return ApiResposta<string>.BadRequest(RespostaMensagem.IdProdutoAusenteNaUrl);
