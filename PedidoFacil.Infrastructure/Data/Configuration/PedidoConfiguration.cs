@@ -12,6 +12,7 @@ namespace PedidoFacil.Infrastructure.Data.Configuration
             e.HasKey(x => x.Id);
             e.Property(x => x.ValorTotal).HasPrecision(10, 2);
             e.Property(x => x.Endereco).IsRequired().HasMaxLength(300);
+            e.Property(x => x.TipoEntrega).HasConversion<string>().HasMaxLength(20);
             e.Property(x => x.Status).HasConversion<string>().HasMaxLength(30);
             e.HasOne(x => x.Cliente)
              .WithMany(c => c.Pedidos)

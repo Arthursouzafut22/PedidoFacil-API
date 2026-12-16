@@ -1,4 +1,5 @@
 ﻿
+using PedidoFacil.Domain.Enums;
 using System.ComponentModel.DataAnnotations;
 
 namespace PedidoFacil.Application.DTOS.Pedido
@@ -9,6 +10,9 @@ namespace PedidoFacil.Application.DTOS.Pedido
         [StringLength(300, MinimumLength = 5,
             ErrorMessage = "O endereço deve ter entre 5 e 300 caracteres.")]
         string Endereco,
+
+        [EnumDataType(typeof(TipoEntrega), ErrorMessage = "Tipo de entrega inválido.")]
+        TipoEntrega TipoEntrega,
 
         [Required(ErrorMessage = "A lista de itens é obrigatória.")]
         [MinLength(1, ErrorMessage = "O pedido deve ter pelo menos um item.")]

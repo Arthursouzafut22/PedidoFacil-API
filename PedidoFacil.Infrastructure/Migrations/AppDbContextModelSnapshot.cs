@@ -111,6 +111,14 @@ namespace PedidoFacil.Infrastructure.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
 
+                    b.Property<string>("TipoEntrega")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<decimal>("ValorFrete")
+                        .HasColumnType("numeric");
+
                     b.Property<decimal>("ValorTotal")
                         .HasPrecision(10, 2)
                         .HasColumnType("numeric(10,2)");

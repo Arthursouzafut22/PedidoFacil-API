@@ -7,10 +7,13 @@ namespace PedidoFacil.Domain.Models
     {
         public Guid Id { get; set; } = Guid.NewGuid();
         public Guid ClienteId { get; set; }
-        public Usuario Cliente { get; set; } = null!;//
+        public Usuario Cliente { get; set; } = null!;
         public StatusPedido Status { get; private set; } = StatusPedido.Pendente;
+        private const decimal TaxaFrete = 15m;
+        public decimal ValorFrete { get; private set; }
         public decimal ValorTotal { get; private set; }
         public string Endereco { get; set; } = string.Empty;
+        public TipoEntrega TipoEntrega { get; private set; }
         public List<ItemPedido> Itens { get; set; } = new();
         public List<WebhookEntrega> WebhookEntregas { get; set; } = new();
         public DateTime DataCriacao { get; set; } = DateTime.UtcNow;
@@ -28,13 +31,25 @@ namespace PedidoFacil.Domain.Models
             Itens.Add(new ItemPedido
             {
                 ProdutoId = produto.Id,
-                NomeProduto = produto.Nome,       
-                PrecoUnitario = produto.Preco,    
+                NomeProduto = produto.Nome,
+                PrecoUnitario = produto.Preco,
                 Quantidade = quantidade,
                 Observacao = observacao
             });
 
-            ValorTotal = Itens.Sum(i => i.SubTotal);
+            RecalcularTotal();
+        }
+        public void AplicarFrete(TipoEntrega tipo)
+        {
+            TipoEntrega = tipo;
+            ValorFrete = tipo == TipoEntrega.EntregaEmCasa ? TaxaFrete : 0m;
+            RecalcularTotal();
+        }
+
+        private void RecalcularTotal()
+        {
+            ValorTotal = Itens.Sum(i => i.SubTotal) + ValorFrete;
+            AtualizadoEm = DateTime.UtcNow;
         }
 
         public void Aceitar()

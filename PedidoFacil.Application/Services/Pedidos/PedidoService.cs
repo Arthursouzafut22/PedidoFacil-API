@@ -52,6 +52,7 @@ namespace PedidoFacil.Application.Services.Pedidos
                 pedido.AdicionarItem(produtosPorId[item.ProdutoId], item.Quantidade, item.Observacao);
             }
 
+            pedido.AplicarFrete(dto.TipoEntrega);
             var pedidoCriado = await _pedidoRepository.Criar(pedido);
             var resposta = PedidoMapper.MapearParaPedidoRespostaDTO(pedidoCriado);
 
