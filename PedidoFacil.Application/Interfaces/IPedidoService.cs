@@ -10,5 +10,6 @@ namespace PedidoFacil.Application.Interfaces
         Task<ApiResposta<ListaPaginada<PedidoItens>>> MeusPedidos
             (int pagina, int tamanho, Guid usuarioId);
         Task<ApiResposta<PedidoRespostaDTO>> BuscarPedidoPorId(Guid? id, Guid usuarioId);
+        Task<ApiResposta<string>> CancelarPedidoPorId(CancelarPedidoDTO dto, Guid? id, Guid usuarioId);
     }
 }

@@ -42,5 +42,9 @@
         public static string PedidosEncontradosComSucesso { get; } = "Pedidos encontrados com sucesso.";
         public static string PedidoEncontradoComSucesso { get; } = "Pedido encontrado com sucesso.";
         public static string AcessoNegadoAoPedido { get; } = "Você não tem permissão para acessar este pedido.";
+        public static string ApenasPedidosPendentesPodemSerCancelados { get; } = "Só é possível cancelar pedidos " +
+            "pendentes.";
+        public static string PedidoCanceladoComSucesso { get; } = "Pedido cancelado com sucesso.";
+        public static string IdPedidoNaoInformadoNaUrl { get; } = "O ID do pedido não foi informado na URL.";
     }
 }

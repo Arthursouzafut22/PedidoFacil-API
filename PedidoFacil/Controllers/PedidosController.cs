@@ -40,7 +40,8 @@ namespace PedidoFacil.Controllers
         [FromQuery, Range(1, int.MaxValue)] int pagina = 1,
         [FromQuery, Range(1, 50)] int tamanho = 10)
         {
-            var resposta = await service.MeusPedidos(pagina, tamanho, User.GetId());
+            var usuarioId = User.GetId();
+            var resposta = await service.MeusPedidos(pagina, tamanho, usuarioId);
             return StatusCode(resposta.StatusCode, resposta);
         }
 
@@ -48,7 +49,17 @@ namespace PedidoFacil.Controllers
         [Authorize]
         public async Task<IActionResult> BuscarPedidoPorId(Guid? id)
         {
-            var pedido = await service.BuscarPedidoPorId(id, User.GetId());
+            var usuarioId = User.GetId();
+            var pedido = await service.BuscarPedidoPorId(id, usuarioId);
+            return StatusCode(pedido.StatusCode, pedido);
+        }
+
+        [HttpDelete("{id?}")]
+        [Authorize]
+        public async Task<IActionResult> CancelarPedidoPorId([FromBody] CancelarPedidoDTO dto, Guid? id)
+        {
+            var usuarioId = User.GetId();
+            var pedido = await service.CancelarPedidoPorId(dto, id, usuarioId);
             return StatusCode(pedido.StatusCode, pedido);
         }
     }

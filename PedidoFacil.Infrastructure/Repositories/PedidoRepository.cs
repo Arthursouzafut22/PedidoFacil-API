@@ -36,5 +36,20 @@ namespace PedidoFacil.Infrastructure.Repositories
             return pedido;
         }
 
+        public async Task<Pedido?> CancelarPedidoPorId(Pedido pedido)
+        {
+            context.Pedidos.Update(pedido);
+            await context.SaveChangesAsync();
+            return pedido;
+        }
+
+        //public async Task Teste(Guid id)
+        //{
+        //    var pedido = await context.Pedidos.FirstOrDefaultAsync(x => x.Id == id);
+        //    pedido.Cancelar();
+        //}
+
+
+
     }
 }

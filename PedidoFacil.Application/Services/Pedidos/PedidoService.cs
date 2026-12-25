@@ -3,6 +3,7 @@ using PedidoFacil.Application.Common.Responses;
 using PedidoFacil.Application.DTOS.Pedido;
 using PedidoFacil.Application.Interfaces;
 using PedidoFacil.Application.Mappers;
+using PedidoFacil.Domain.Enums;
 using PedidoFacil.Domain.Interfaces;
 using PedidoFacil.Domain.Models;
 
@@ -78,7 +79,7 @@ namespace PedidoFacil.Application.Services.Pedidos
             if (id == null || id == Guid.Empty)
             {
                 _logger.LogWarning("Tentativa de consultar um pedido sem informa o ID.");
-                return ApiResposta<PedidoRespostaDTO>.BadRequest("O ID do pedido não foi informado na URL.");
+                return ApiResposta<PedidoRespostaDTO>.BadRequest(RespostaMensagem.IdPedidoNaoInformadoNaUrl);
             }
 
             var pedido = await _pedidoRepository.BuscarPedidoPorId(id);
@@ -102,6 +103,44 @@ namespace PedidoFacil.Application.Services.Pedidos
             var resposta = PedidoMapper.MapearParaPedidoRespostaDTO(pedido);
 
             return ApiResposta<PedidoRespostaDTO>.Ok(resposta, RespostaMensagem.PedidoEncontradoComSucesso);
+        }
+
+        public async Task<ApiResposta<string>> CancelarPedidoPorId(
+            CancelarPedidoDTO dto, Guid? id, Guid usuarioId)
+        {
+            if (id == null || id == Guid.Empty)
+            {
+                _logger.LogWarning("Tentativa de cancelar um pedido sem informa o ID.");
+                return ApiResposta<string>.BadRequest(RespostaMensagem.IdPedidoNaoInformadoNaUrl);
+            }
+
+            var pedido = await _pedidoRepository.BuscarPedidoPorId(id);
+
+            if (pedido is null)
+            {
+                _logger.LogWarning("Tentativa de cancelar um pedido informando um ID inválido.");
+                return ApiResposta<string>.NotFound(RespostaMensagem.PedidosNaoEncontrados);
+            }
+
+            if (usuarioId != pedido.ClienteId)
+            {
+                _logger.LogWarning(
+                    "Usuário {UsuarioId} tentou acessar o pedido {PedidoId} pertencente a outro cliente.",
+                    usuarioId, pedido.Id);
+
+                return ApiResposta<string>.Forbidden(RespostaMensagem.AcessoNegadoAoPedido);
+            }
+
+            if(pedido.Status != StatusPedido.Pendente)
+            {
+                _logger.LogWarning("Tentativa de cancelar um pedido que não esta pendente.");
+                return ApiResposta<string>.Conflict(RespostaMensagem.ApenasPedidosPendentesPodemSerCancelados);
+            }
+
+            pedido.Cancelar();
+            await _pedidoRepository.CancelarPedidoPorId(pedido);
+
+            return ApiResposta<string>.Ok(null, RespostaMensagem.PedidoCanceladoComSucesso);
         }
     }
 }
