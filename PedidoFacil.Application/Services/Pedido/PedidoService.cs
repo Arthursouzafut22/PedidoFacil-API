@@ -1,7 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
 using PedidoFacil.Application.Common.Responses;
 using PedidoFacil.Application.DTOS.Pedido;
-using PedidoFacil.Application.Interfaces;
+using PedidoFacil.Application.Interfaces.Pagamentos;
+using PedidoFacil.Application.Interfaces.Services;
 using PedidoFacil.Application.Mappers;
 using PedidoFacil.Domain.Enums;
 using PedidoFacil.Domain.Interfaces;
@@ -13,15 +14,18 @@ namespace PedidoFacil.Application.Services.Pedidos
     {
         private readonly IProdutoRepository _produtoRepository;
         private readonly IPedidoRepository _pedidoRepository;
+        private readonly IPagamentoGateway _pagamentoGateway;
         private readonly ILogger<PedidoService> _logger;
 
         public PedidoService(
             IProdutoRepository produtoRepository, 
             IPedidoRepository pedidoRepository,
+            IPagamentoGateway pagamentoGateway,
             ILogger<PedidoService> logger)
         {
             _produtoRepository = produtoRepository;
             _pedidoRepository = pedidoRepository;
+            _pagamentoGateway = pagamentoGateway;
             _logger = logger;
         }
 
@@ -137,7 +141,20 @@ namespace PedidoFacil.Application.Services.Pedidos
                 return ApiResposta<string>.Conflict(RespostaMensagem.ApenasPedidosPendentesPodemSerCancelados);
             }
 
-            pedido.Cancelar();
+            if (pedido.StatusPagamento == StatusPagamento.Pago)
+            {
+                await _pagamentoGateway.EstornarAsync(pedido.TransacaoPagamentoId!);
+                pedido.Cancelar();
+                pedido.MarcarComoEstornado();
+            }
+            else
+            {
+                if (pedido.SessaoPagamentoId is not null)
+                    await _pagamentoGateway.ExpirarCheckoutAsync(pedido.SessaoPagamentoId); // impede pagar depois
+
+                pedido.Cancelar();
+            }
+
             await _pedidoRepository.CancelarPedidoPorId(pedido);
 
             return ApiResposta<string>.Ok(null, RespostaMensagem.PedidoCanceladoComSucesso);

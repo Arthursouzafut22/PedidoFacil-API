@@ -1,8 +1,8 @@
 ﻿using PedidoFacil.Application.Common.Responses;
 using PedidoFacil.Application.DTOS.Cardapio;
-using PedidoFacil.Application.Interfaces;
 using PedidoFacil.Domain.Interfaces;
 using PedidoFacil.Application.Mappers;
+using PedidoFacil.Application.Interfaces.Services;
 
 namespace PedidoFacil.Application.Services.Cardapio
 {

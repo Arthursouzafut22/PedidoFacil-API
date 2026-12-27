@@ -1,7 +1,10 @@
+using PedidoFacil.Application.Interfaces;
+using PedidoFacil.Application.Services.Pagamento;
+using PedidoFacil.Infrastructure.Controllers;
+using PedidoFacil.Infrastructure.DependencyInjection;
 using PedidoFacil.Infrastructure.Middlewares;
-using PedidoFacil.Infrastructure.Settings;
+using PedidoFacil.Infrastructure.Services;
 using PedidoFacil.Infrastructure.Swagger;
-using PedidoFacil.Infrastructure.Configuracao;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +15,8 @@ builder.Services.AddInfrastructureJWT(builder.Configuration);
 builder.Services.AddInfrastructureSwagger(builder.Configuration);
 builder.Services.AddSupabase(builder.Configuration);
 builder.Services.AddInfrastructureStorage(builder.Configuration);
+builder.Services.AddStripe(builder.Configuration);
+
 
 builder.Services.AddCors(options =>
 {

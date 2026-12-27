@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using PedidoFacil.Application.Common.Responses;
 using PedidoFacil.Application.DTOS.Pedido;
-using PedidoFacil.Application.Interfaces;
+using PedidoFacil.Application.Interfaces.Services;
 using PedidoFacil.Domain.Models;
 using PedidoFacil.Extensions;
 using System.ComponentModel.DataAnnotations;

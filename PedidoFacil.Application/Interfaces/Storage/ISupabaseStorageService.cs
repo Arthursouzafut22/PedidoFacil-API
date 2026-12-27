@@ -1,4 +1,4 @@
-﻿namespace PedidoFacil.Application.Interfaces
+﻿namespace PedidoFacil.Application.Interfaces.Storage
 {
     public interface ISupabaseStorageService
     {

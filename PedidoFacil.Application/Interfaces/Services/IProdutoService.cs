@@ -2,7 +2,7 @@
 using PedidoFacil.Application.DTOS.Produto;
 using PedidoFacil.Domain.Models;
 
-namespace PedidoFacil.Application.Interfaces
+namespace PedidoFacil.Application.Interfaces.Services
 {
     public interface IProdutoService
     {

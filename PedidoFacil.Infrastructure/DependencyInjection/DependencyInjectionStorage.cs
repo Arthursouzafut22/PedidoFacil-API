@@ -1,10 +1,11 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using PedidoFacil.Application.Interfaces;
+using PedidoFacil.Application.Interfaces.Storage;
 using PedidoFacil.Infrastructure.Services;
+using PedidoFacil.Infrastructure.Settings;
 
-namespace PedidoFacil.Infrastructure.Settings
+namespace PedidoFacil.Infrastructure.DependencyInjection
 {
     public static class DependencyInjectionStorage
     {

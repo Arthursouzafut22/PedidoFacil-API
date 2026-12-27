@@ -1,7 +1,7 @@
 ﻿using PedidoFacil.Application.Common.Responses;
 using PedidoFacil.Application.DTOS.Login;
 
-namespace PedidoFacil.Application.Interfaces
+namespace PedidoFacil.Application.Interfaces.Autenticacao
 {
     public interface ILoginService
     {

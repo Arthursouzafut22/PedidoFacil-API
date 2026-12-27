@@ -1,7 +1,7 @@
 ﻿using PedidoFacil.Application.Common.Responses;
 using PedidoFacil.Application.DTOS.Cliente;
 
-namespace PedidoFacil.Application.Interfaces
+namespace PedidoFacil.Application.Interfaces.Services
 {
     public interface IUsuarioService
     {

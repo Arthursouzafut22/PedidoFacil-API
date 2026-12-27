@@ -8,5 +8,6 @@ namespace PedidoFacil.Domain.Interfaces
         Task<ListaPaginada<Pedido>> BuscarTodosMeusPedidos(int pagina, int tamanho, Guid usuarioId);
         Task<Pedido?> BuscarPedidoPorId(Guid? id);
         Task<Pedido?> CancelarPedidoPorId(Pedido pedido);
+        Task Atualizar(Pedido pedido);
     }
 }

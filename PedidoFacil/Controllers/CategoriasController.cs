@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PedidoFacil.Application.DTOS.Categoria;
-using PedidoFacil.Application.Interfaces;
+using PedidoFacil.Application.Interfaces.Services;
 using PedidoFacil.Extensions;
 
 namespace PedidoFacil.Controllers

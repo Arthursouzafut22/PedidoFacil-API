@@ -2,7 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using PedidoFacil.Application.DTOS.Cliente;
 using PedidoFacil.Application.DTOS.Login;
-using PedidoFacil.Application.Interfaces;
+using PedidoFacil.Application.Interfaces.Autenticacao;
+using PedidoFacil.Application.Interfaces.Services;
 using PedidoFacil.Extensions;
 
 namespace PedidoFacil.Controllers

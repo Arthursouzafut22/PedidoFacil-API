@@ -15,6 +15,11 @@ namespace PedidoFacil.Domain.Models
         public string Endereco { get; set; } = string.Empty;
         public TipoEntrega TipoEntrega { get; private set; }
         public List<ItemPedido> Itens { get; set; } = new();
+        public string? MotivoCancelamento { get; set; }
+        public StatusPagamento StatusPagamento { get; private set; } = StatusPagamento.Pendente;
+        public string? SessaoPagamentoId { get; private set; }
+        public string? TransacaoPagamentoId { get; private set; }
+        public DateTime? PagoEm { get; private set; }
         public List<WebhookEntrega> WebhookEntregas { get; set; } = new();
         public DateTime DataCriacao { get; set; } = DateTime.UtcNow;
         public DateTime AtualizadoEm { get; private set; } = DateTime.UtcNow;
@@ -52,13 +57,6 @@ namespace PedidoFacil.Domain.Models
             AtualizadoEm = DateTime.UtcNow;
         }
 
-        public void Aceitar()
-        {
-            if (Status != StatusPedido.Pendente)
-                throw new DomainException("Só é possível aceitar pedidos pendentes.");
-            MudarStatus(StatusPedido.EmPreparo);
-        }
-
         public void Recusar()
         {
             if (Status != StatusPedido.Pendente)
@@ -85,6 +83,45 @@ namespace PedidoFacil.Domain.Models
             if (Status != StatusPedido.Pendente)
                 throw new DomainException("Só é possível cancelar pedidos que ainda não foram aceitos.");
             MudarStatus(StatusPedido.Cancelado);
+        }
+
+        public void DefinirSessaoPagamento(string sessaoId)
+        {
+            if (StatusPagamento != StatusPagamento.Pendente)
+                throw new DomainException("O pagamento deste pedido já foi processado.");
+
+            SessaoPagamentoId = sessaoId;
+            AtualizadoEm = DateTime.UtcNow;
+        }
+
+        public void ConfirmarPagamento(string transacaoId)
+        {
+            if (StatusPagamento != StatusPagamento.Pendente)
+                throw new DomainException("O pagamento deste pedido já foi processado.");
+
+            StatusPagamento = StatusPagamento.Pago;
+            TransacaoPagamentoId = transacaoId;
+            PagoEm = DateTime.UtcNow;
+            AtualizadoEm = DateTime.UtcNow;
+        }
+
+        public void MarcarComoEstornado()
+        {
+            if (StatusPagamento != StatusPagamento.Pago)
+                throw new DomainException("Só é possível estornar pedidos pagos.");
+
+            StatusPagamento = StatusPagamento.Estornado;
+            AtualizadoEm = DateTime.UtcNow;
+        }
+
+        public void Aceitar()
+        {
+            if (Status != StatusPedido.Pendente)
+                throw new DomainException("Só é possível aceitar pedidos pendentes.");
+            if (StatusPagamento != StatusPagamento.Pago)
+                throw new DomainException("O pedido só pode ser aceito após a confirmação do pagamento.");
+
+            MudarStatus(StatusPedido.EmPreparo);
         }
 
         private void MudarStatus(StatusPedido novo)

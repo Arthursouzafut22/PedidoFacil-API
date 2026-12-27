@@ -6,8 +6,10 @@ namespace PedidoFacil.Application.DTOS.Pedido
     (
         Guid Id,
         StatusPedido Status,
+        StatusPagamento StatusPagamento,
         string Endereco,
         decimal ValorTotal,
+        string MotivoCancelamento,
         DateTime DataCriacao,
         List<ItensPedidoResposta> Itens
     );

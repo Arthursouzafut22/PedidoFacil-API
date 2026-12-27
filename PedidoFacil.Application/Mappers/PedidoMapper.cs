@@ -10,8 +10,10 @@ namespace PedidoFacil.Application.Mappers
             return new PedidoRespostaDTO(
                 pedido.Id,
                 pedido.Status,
+                pedido.StatusPagamento,
                 pedido.Endereco,
                 pedido.ValorTotal,
+                pedido.MotivoCancelamento,
                 pedido.DataCriacao,
                 pedido.Itens.Select(x =>
                     new ItensPedidoResposta(

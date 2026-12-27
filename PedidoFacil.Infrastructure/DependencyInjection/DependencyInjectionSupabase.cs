@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace PedidoFacil.Infrastructure.Configuracao
+namespace PedidoFacil.Infrastructure.DependencyInjection
 {
     public static class DependencyInjectionSupabase
     {

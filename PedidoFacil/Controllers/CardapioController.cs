@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using PedidoFacil.Application.Common.Responses;
 using PedidoFacil.Application.DTOS.Cardapio;
-using PedidoFacil.Application.Interfaces;
+using PedidoFacil.Application.Interfaces.Services;
 
 namespace PedidoFacil.Controllers
 {

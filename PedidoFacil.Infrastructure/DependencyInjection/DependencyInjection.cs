@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using PedidoFacil.Application.Interfaces;
 using PedidoFacil.Application.Services.Categoria;
 using PedidoFacil.Application.Services.Cliente;
 using PedidoFacil.Application.Services.Login;
@@ -12,8 +11,10 @@ using PedidoFacil.Infrastructure.Data;
 using PedidoFacil.Infrastructure.Repositories;
 using PedidoFacil.Application.Services.Cardapio;
 using PedidoFacil.Application.Services.Pedidos;
+using PedidoFacil.Application.Interfaces.Autenticacao;
+using PedidoFacil.Application.Interfaces.Services;
 
-namespace PedidoFacil.Infrastructure.Settings
+namespace PedidoFacil.Infrastructure.DependencyInjection
 {
     public static class DependencyInjection
     {

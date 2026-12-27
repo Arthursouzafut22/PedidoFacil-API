@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using PedidoFacil.Application.Common.Responses;
 using PedidoFacil.Application.DTOS.Produto;
-using PedidoFacil.Application.Interfaces;
+using PedidoFacil.Application.Interfaces.Services;
 using PedidoFacil.Extensions;
 
 namespace PedidoFacil.Controllers

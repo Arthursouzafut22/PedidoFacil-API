@@ -1,7 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
 using PedidoFacil.Application.Common.Responses;
 using PedidoFacil.Application.DTOS.Produto;
-using PedidoFacil.Application.Interfaces;
+using PedidoFacil.Application.Interfaces.Services;
+using PedidoFacil.Application.Interfaces.Storage;
 using PedidoFacil.Application.Mappers;
 using PedidoFacil.Domain.Interfaces;
 using PedidoFacil.Domain.Models;

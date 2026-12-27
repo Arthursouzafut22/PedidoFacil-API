@@ -46,5 +46,7 @@
             "pendentes.";
         public static string PedidoCanceladoComSucesso { get; } = "Pedido cancelado com sucesso.";
         public static string IdPedidoNaoInformadoNaUrl { get; } = "O ID do pedido não foi informado na URL.";
+        public static string CheckoutCriadoComSucesso { get; } = "Checkout criado com sucesso.";
+        public static string PedidoNaoPodeSerPago { get; } = "Este pedido não está disponível para pagamento.";
     }
 }

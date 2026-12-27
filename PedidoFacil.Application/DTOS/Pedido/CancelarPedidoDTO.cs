@@ -4,6 +4,7 @@ namespace PedidoFacil.Application.DTOS.Pedido
 {
     public record CancelarPedidoDTO
     (
-        StatusPedido Status
+        StatusPedido Status,
+        string? MotivoCancelamento
     );
 }

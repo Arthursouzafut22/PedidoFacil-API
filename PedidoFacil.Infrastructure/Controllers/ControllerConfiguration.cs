@@ -2,7 +2,7 @@
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace PedidoFacil.Infrastructure.Settings
+namespace PedidoFacil.Infrastructure.Controllers
 {
     public static class ControllerConfiguration
     {

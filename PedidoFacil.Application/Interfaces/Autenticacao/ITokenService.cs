@@ -1,6 +1,6 @@
 ﻿using PedidoFacil.Domain.Models;
 
-namespace PedidoFacil.Application.Interfaces
+namespace PedidoFacil.Application.Interfaces.Autenticacao
 {
     public interface ITokenService
     {

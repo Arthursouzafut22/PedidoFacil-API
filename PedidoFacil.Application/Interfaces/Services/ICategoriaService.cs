@@ -1,7 +1,7 @@
 ﻿using PedidoFacil.Application.Common.Responses;
 using PedidoFacil.Application.DTOS.Categoria;
 
-namespace PedidoFacil.Application.Interfaces
+namespace PedidoFacil.Application.Interfaces.Services
 {
     public interface ICategoriaService
     {

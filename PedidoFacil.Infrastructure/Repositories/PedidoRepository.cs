@@ -43,13 +43,11 @@ namespace PedidoFacil.Infrastructure.Repositories
             return pedido;
         }
 
-        //public async Task Teste(Guid id)
-        //{
-        //    var pedido = await context.Pedidos.FirstOrDefaultAsync(x => x.Id == id);
-        //    pedido.Cancelar();
-        //}
-
-
+        public async Task Atualizar(Pedido pedido)
+        {
+            context.Pedidos.Update(pedido);
+            await context.SaveChangesAsync();
+        }
 
     }
 }

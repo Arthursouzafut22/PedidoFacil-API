@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using PedidoFacil.Application.Interfaces;
+using PedidoFacil.Application.Interfaces.Storage;
 using PedidoFacil.Infrastructure.Settings;
 using Supabase.Storage;
 using System.Net.Http.Headers;

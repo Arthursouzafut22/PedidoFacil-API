@@ -106,7 +106,21 @@ namespace PedidoFacil.Infrastructure.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("character varying(300)");
 
+                    b.Property<string>("MotivoCancelamento")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("PagoEm")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("SessaoPagamentoId")
+                        .HasColumnType("text");
+
                     b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("StatusPagamento")
                         .IsRequired()
                         .HasMaxLength(30)
                         .HasColumnType("character varying(30)");
@@ -115,6 +129,9 @@ namespace PedidoFacil.Infrastructure.Migrations
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)");
+
+                    b.Property<string>("TransacaoPagamentoId")
+                        .HasColumnType("text");
 
                     b.Property<decimal>("ValorFrete")
                         .HasColumnType("numeric");

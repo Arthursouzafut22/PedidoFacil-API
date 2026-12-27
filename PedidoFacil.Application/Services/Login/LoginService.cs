@@ -2,7 +2,7 @@
 using Microsoft.Extensions.Logging;
 using PedidoFacil.Application.Common.Responses;
 using PedidoFacil.Application.DTOS.Login;
-using PedidoFacil.Application.Interfaces;
+using PedidoFacil.Application.Interfaces.Autenticacao;
 using PedidoFacil.Application.Mappers;
 using PedidoFacil.Application.Seguranca;
 using PedidoFacil.Application.Services.Cliente;

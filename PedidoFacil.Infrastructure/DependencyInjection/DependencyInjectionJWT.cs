@@ -7,7 +7,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Text;
 using System.Text.Json;
 
-namespace PedidoFacil.Infrastructure.Settings
+namespace PedidoFacil.Infrastructure.DependencyInjection
 {
     public static class DependencyInjectionJWT
     {

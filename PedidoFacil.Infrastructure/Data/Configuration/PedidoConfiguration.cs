@@ -14,6 +14,7 @@ namespace PedidoFacil.Infrastructure.Data.Configuration
             e.Property(x => x.Endereco).IsRequired().HasMaxLength(300);
             e.Property(x => x.TipoEntrega).HasConversion<string>().HasMaxLength(20);
             e.Property(x => x.Status).HasConversion<string>().HasMaxLength(30);
+            e.Property(x => x.StatusPagamento).HasConversion<string>().HasMaxLength(30);
             e.HasOne(x => x.Cliente)
              .WithMany(c => c.Pedidos)
              .HasForeignKey(x => x.ClienteId)
